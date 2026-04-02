@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --color-vk-ink: #0c0a09;
+  --color-vk-muted: #57534e;
+  --color-vk-canvas: #fafaf9;
+  --color-vk-accent: #7c3aed;
+  --color-vk-accent-soft: #ede9fe;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply m-0 min-h-dvh bg-stone-50 text-stone-900 transition-colors duration-200;
+    @apply dark:bg-stone-950 dark:text-stone-100;
+  }
+
+  #root {
+    @apply min-h-dvh;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-violet-600;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@keyframes vk-fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vk-softPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, -2px, 0) scale(1.01);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+@layer utilities {
+  .animate-vk-fadeUp {
+    animation: vk-fadeUp 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .animate-vk-softPulse {
+    animation: vk-softPulse 7s ease-in-out infinite;
+  }
+}
